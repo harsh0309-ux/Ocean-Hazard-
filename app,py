@@ -1,0 +1,68 @@
+from flask import Flask, render_template, request, jsonify
+
+app = Flask(__name__)
+
+def detect_hazards(text):
+
+    text = text.lower()
+
+    hazards = []
+
+    if "oil" in text:
+        hazards.append("Oil Spill")
+
+    if "wave" in text or "storm" in text:
+        hazards.append("High Waves")
+
+    if "jellyfish" in text:
+        hazards.append("Jellyfish Bloom")
+
+    if len(hazards) == 0:
+        hazards.append("Unknown Hazard")
+
+    return hazards
+
+
+def credibility_score(text):
+
+    score = 0.3
+
+    keywords = ["oil","wave","storm","jellyfish"]
+
+    for k in keywords:
+        if k in text.lower():
+            score += 0.15
+
+    if score > 1:
+        score = 1
+
+    return round(score,2)
+
+
+@app.route("/")
+def home():
+    return render_template("index.html")
+
+
+@app.route("/report", methods=["POST"])
+def report():
+
+    data = request.json
+
+    description = data["description"]
+    lat = float(data["lat"])
+    lon = float(data["lon"])
+
+    hazards = detect_hazards(description)
+    score = credibility_score(description)
+
+    return jsonify({
+        "hazards": hazards,
+        "score": score,
+        "lat": lat,
+        "lon": lon
+    })
+
+
+if __name__ == "__main__":
+    app.run(debug=True)

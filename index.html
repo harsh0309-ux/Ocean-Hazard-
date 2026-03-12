@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ocean Hazard Intelligence Platform</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body{
+            font-family: Arial;
+            background:#eef7ff;
+            margin:0;
+            text-align:center;
+        }
+        h2{
+            background:#0077b6;
+            color:white;
+            padding:15px;
+            margin:0;
+        }
+        textarea,input{
+            padding:8px;
+            margin:5px;
+            width:250px;
+        }
+        button{
+            padding:10px;
+            background:#0077b6;
+            color:white;
+            border:none;
+            cursor:pointer;
+            border-radius:5px;
+        }
+        #alertBox{
+            background:#ffcccc;
+            padding:10px;
+            margin-top:10px;
+            display:none;
+            border-radius:5px;
+            font-weight:bold;
+        }
+        /* MAP */
+        #mapContainer{
+            position:relative;
+            width:90%;
+            max-width:900px;
+            margin:20px auto;
+        }
+        #worldMap{
+            width:100%;
+            cursor:pointer;
+        }
+        #markerContainer, #heatContainer{
+            position:absolute;
+            top:0; left:0;
+            width:100%; height:100%;
+            pointer-events:none;
+        }
+        .marker{
+            position:absolute;
+            width:14px;
+            height:14px;
+            border-radius:50%;
+            border:2px solid white;
+        }
+        .heat{
+            position:absolute;
+            width:60px;
+            height:60px;
+            background:rgba(255,0,0,0.35);
+            border-radius:50%;
+        }
+        canvas{
+            margin-top:20px;
+            background:white;
+            padding:10px;
+            border-radius:5px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>🌊 Ocean Hazard Intelligence Platform</h2>
+
+<textarea id="desc" placeholder="Describe hazard"></textarea><br>
+<input id="lat" placeholder="Latitude">
+<input id="lon" placeholder="Longitude"><br>
+
+<!-- Buttons -->
+<button onclick="sendReport()">Submit Report</button>
+<button onclick="clearMap()">Clear Map</button>
+
+<div id="alertBox">⚠ Hazard Alert</div>
+
+<h3 id="result"></h3>
+
+<h3>Ocean Hazard Map</h3>
+<div id="mapContainer">
+    <img id="worldMap" src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg">
+    <div id="heatContainer"></div>
+    <div id="markerContainer"></div>
+</div>
+
+<h3>Hazard Dashboard</h3>
+<canvas id="chart"></canvas>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
